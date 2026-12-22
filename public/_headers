@@ -1,0 +1,16 @@
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/races
+  Cache-Control: no-cache
+/races/*
+  Cache-Control: no-cache
+/championship
+  Cache-Control: no-cache
+/settings
+  Cache-Control: no-cache

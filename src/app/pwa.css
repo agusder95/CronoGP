@@ -1,0 +1,62 @@
+.pwa-offline,
+.pwa-update {
+  padding: .85rem 1rem;
+  border: 1px solid var(--theme-border);
+  border-radius: .65rem;
+  background: var(--theme-panel);
+  color: var(--theme-text);
+}
+
+.pwa-offline {
+  margin-bottom: 1rem;
+}
+
+.pwa-update {
+  position: fixed;
+  z-index: 30;
+  inset: auto var(--layout-inline) calc(var(--mobile-nav-height) + var(--safe-bottom) + .75rem) auto;
+  max-width: min(26rem, calc(100% - 2 * var(--layout-inline)));
+  box-shadow: 0 .4rem 1.25rem rgb(0 0 0 / .24);
+}
+
+.pwa-update p[role="status"] {
+  font-weight: 700;
+}
+
+.pwa-update p + p {
+  margin-top: .25rem;
+  color: var(--theme-muted);
+  font-size: .875rem;
+}
+
+.pwa-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .65rem;
+}
+
+.pwa-update button {
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  border: 1px solid var(--theme-border);
+  border-radius: .4rem;
+  background: var(--theme-control);
+  color: var(--theme-text);
+  font-weight: 650;
+}
+
+.pwa-update-actions button:first-child:not(:disabled) {
+  background: var(--theme-accent);
+  color: var(--theme-onAccent);
+}
+
+.pwa-update button:disabled {
+  opacity: .65;
+}
+
+@media (min-width: 768px) {
+  .pwa-update {
+    bottom: 1rem;
+  }
+}

@@ -1,0 +1,28 @@
+.team-badge {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem;
+  min-height: 3.1rem;
+  padding: .45rem .5rem;
+}
+
+.team-monogram {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid var(--theme-border);
+  border-radius: .25rem;
+  color: var(--theme-text);
+  font-size: .65rem;
+  font-weight: 760;
+  letter-spacing: .02em;
+}
+
+.team-accent {
+  width: .38rem;
+  height: 1.05rem;
+  border-radius: .1rem;
+  outline: 1px solid var(--theme-border);
+}

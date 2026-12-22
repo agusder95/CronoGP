@@ -1,0 +1,124 @@
+.championship-page {
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.championship-controls,
+.championship-actions,
+.championship-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .8rem;
+}
+
+.championship-controls {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .6rem;
+}
+
+.championship-categories a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .2rem;
+  border-bottom: 2px solid transparent;
+  color: var(--theme-muted);
+}
+
+.championship-categories a[aria-current] {
+  border-color: var(--theme-accent);
+  color: var(--theme-text);
+  font-weight: 700;
+}
+
+.championship-actions select,
+.championship-actions button {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .45rem .75rem;
+  border: 1px solid var(--theme-border);
+  border-radius: .5rem;
+  background: var(--theme-panel);
+  color: var(--theme-text);
+}
+
+.championship-actions button {
+  color: var(--theme-accent);
+  font-weight: 650;
+}
+
+.championship-actions button[aria-disabled="true"],
+.championship-context {
+  color: var(--theme-muted);
+}
+
+.championship-context {
+  margin-block: .9rem;
+}
+
+.championship-standings,
+.championship-notice {
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--theme-panel);
+}
+
+.championship-notice {
+  margin-bottom: .8rem;
+  padding: .7rem .85rem;
+  border-inline-start: 3px solid var(--theme-accent);
+}
+
+.championship-standings table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: .95rem;
+}
+
+.championship-standings th,
+.championship-standings td {
+  padding: .55rem clamp(.4rem, 2vw, .9rem);
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.championship-standings thead {
+  background: color-mix(in srgb, var(--theme-text) 5%, var(--theme-panel));
+}
+
+.championship-standings tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.championship-standings .championship-position,
+.championship-standings .championship-points {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+
+.championship-standings .championship-position {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.championship-standings .championship-points {
+  width: clamp(6.5rem, 16vw, 10rem);
+  text-align: end;
+}
+
+.championship-position-status {
+  display: block;
+  color: var(--theme-muted);
+  font-size: .75rem;
+  overflow-wrap: normal;
+}
+
+.championship-standings .team-badge {
+  grid-template-columns: auto minmax(0, max-content) auto;
+  justify-content: start;
+  min-height: auto;
+  padding: 0;
+}

@@ -1,0 +1,23 @@
+# Tareas — SPEC-003
+
+**Aprobación** El usuario autorizó el alcance y la dependencia de routing el 2026-12-20.
+
+| ID | Objetivo | Responsable propuesto | Depende de | CA | Archivos asignados | Estado |
+|---|---|---|---|---|---|---|
+| T01 | Registrar las decisiones de routing e i18n, comprobar compatibilidad e instalar el router aprobado con lockfile reproducible. Fijar rutas, claves de preferencias y catálogos. | Orquestador | Aprobación | 01, 04, 09 | `package.json`, `pnpm-lock.yaml`, `docs/architecture/adr/0002-routing-i18n-y-preferencias.md` | Done |
+| T02 | Implementar catálogos bilingües, formateadores, paletas claro/oscuro y distintivo compartido. | Orquestador | T01 | 04, 05, 07, 08 | `src/shared/i18n/`, `src/shared/theme/`, `src/shared/ui/TeamBadge.tsx`, `src/shared/ui/teamBadge.css`, únicamente producción | Done |
+| T03 | Implementar resolución automática y manual, validación de preferencias versionadas, almacenamiento tolerante a fallos y detección del navegador. | Orquestador | T02 | 04–07 | `src/features/settings/domain/`, `application/` y `data/`, únicamente producción del módulo Ajustes | Done |
+| T04 | Construir Ajustes, proveedor y entrada del módulo. Conectar controles, vista previa, distintivos y estado de guardado. | Orquestador | T02, T03 | 04–08 | `src/features/settings/ui/` y `src/features/settings/index.ts`, únicamente producción | Done |
+| T05 | Componer rutas y shell. Incorporar las vistas provisionales, navegación responsive, historial, foco y comportamiento con scroll. Mantener estable el contrato de rutas para SPEC-004–007. | Orquestador | T01, T02, T04 | 01–03, 04, 07 | `src/app/`, `src/main.tsx`, `index.html`, `src/features/races/`, `src/features/championship/`, únicamente producción | Done |
+| T06 | Añadir pruebas por criterio, actualizar la prueba de SPEC-001 para el shell y verificar flujos de navegador, contraste y recarga. | Orquestador | T03, T04, T05 | 01–09 | Solo `*.test.ts` y `*.test.tsx` junto a los módulos de T02–T05, incluido `src/app/App.test.tsx` | Done |
+| T07 | Ejecutar controles, revisar la evidencia y el alcance, y actualizar la SPEC y el roadmap con los resultados. | Orquestador | T06 | 01–09 | Documentos de SPEC-003 y fila 003 de `docs/ROADMAP.md` | Done |
+
+## Evidencia
+
+Por tarea, registrar fecha, archivos, resultado por CA, comandos y código de salida, y limitaciones. La comprobación visual registrará tamaños de viewport, estados de navegación y medición de contraste por variante.
+
+- **T01, 2026-12-20.** `pnpm add react-router@8.5.5 --save-exact` salió con código 0. El manifiesto instalado confirmó Node ≥22.22.0 y React ≥19.2.7. En Node 26.13.1 se importó `BrowserRouter` y se comprobó `matchPath` para `/races/2023/1`. `pnpm install --frozen-lockfile --offline` salió con código 0 en una copia limpia con Node 26.13.1 y pnpm 11.25.0 y dejó el lockfile intacto. Rutas y decisiones registradas en el [ADR 0002](../../architecture/adr/0002-routing-i18n-y-preferencias.md).
+- **T02, CA-04/05/07/08.** Catálogos con paridad de claves, `Intl`, siete paletas y distintivo monocromo local. Vitest midió contraste en las 14 combinaciones y probó el distintivo neutro para equipos sin registro. En Chromium se aplicaron las 14 combinaciones de la interfaz y se verificó el modo Sistema y la ausencia de imágenes remotas.
+- **T03 y T04, CA-04–08.** Ajustes restauró Español, Asia/Tokyo, McLaren y modo Oscuro al recargar Chromium. Una página de diagnóstico local simuló almacenamiento bloqueado y ausencia de listado de zonas. Rechazó un offset fijo, aceptó Asia/Tokyo y permitió cambiar idioma y modo en memoria, con aviso de guardado no disponible. Tras recargar recuperó los valores detectados.
+- **T05 y T06, CA-01–03.** Chromium comprobó la redirección de la raíz, URL y título, enlace de prueba al detalle con Carreras activa, historial, recarga del detalle en la vista previa del build, ruta inválida y enlace de salto con foco en el contenido. Se comprobó una única navegación, inferior a 360/767 px y superior a 768/1280 px, sin desbordamiento horizontal. Con contenido desplazable se comprobó la salida visual y recuperación de la navegación por teclado y al subir. La regla de movimiento reducido se activó en una página de diagnóstico para verificar ambos layouts sin modificar la configuración del dispositivo.
+- **T07, CA-09.** `pnpm typecheck`, `pnpm lint`, `pnpm test` y `pnpm build` salieron con código 0 tras la separación final de estilos por módulo. Vitest ejecutó 55 pruebas en 8 archivos. Se revisaron límites de módulos y alcance. El soporte de recarga en el alojamiento público se comprueba en SPEC-008.
