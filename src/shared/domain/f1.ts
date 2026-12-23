@@ -22,6 +22,11 @@ export interface NamedEntity {
   name: string
 }
 
+export interface TeamIdentity {
+  id: string | null
+  name: string
+}
+
 export interface GrandPrix {
   id: RaceId
   season: number
@@ -35,7 +40,7 @@ export interface GrandPrix {
 
 export interface ResultRow {
   driver: NamedEntity
-  constructor: NamedEntity | null
+  constructor: TeamIdentity | null
   position: number
   positionText: string | null
   status: string | null
@@ -58,6 +63,7 @@ export type ChampionshipKind = 'drivers' | 'constructors'
 
 export interface StandingRow {
   competitor: NamedEntity
+  constructors?: NamedEntity[]
   position: number
   positionText: string | null
   championshipPoints: number

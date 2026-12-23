@@ -13,13 +13,16 @@ Estado general: Draft. Orden recomendado, no fechas comprometidas. Cada especifi
 | 007 | Campeonato pilotos y constructores | 002, 003, 006 | RF-05 | Validated ([SPEC-007](specs/SPEC-007-championship/spec.md)) |
 | 009 | Paletas de escudería y vista previa en Ajustes | 003 | RF-06, RF-09 | Validated ([SPEC-009](specs/SPEC-009-team-themes/spec.md)) |
 | 010 | Rediseño móvil de Carreras y Detalle | 003–006, 009 | RF-01 a RF-05, RF-07 | Validated ([SPEC-010](specs/SPEC-010-mobile-races/spec.md)) |
-| 008 | PWA versionada, instalación, caché, actualización y deploy | 001–007, 009, 010 | RF-08, NFR | Implemented · HTTPS externo pendiente ([SPEC-008](specs/SPEC-008-versioned-pwa/spec.md)) |
+| 008 | PWA versionada, instalación y actualización en localhost | 001–007, 009, 010 | RF-08, NFR | Implemented · pruebas locales completas · T06 diferida ([SPEC-008](specs/SPEC-008-versioned-pwa/spec.md)) |
+| 011 | Logos monocromos de escuderías como assets locales en tablas | 002, 006, 007, 009, 010 | RF-09 | Validated en localhost · licencia pendiente antes de publicar ([SPEC-011](specs/SPEC-011-team-logos/spec.md)) |
+
+El MVP se ejecuta y se prueba en `localhost`, con Jolpica Ergast consultada directamente desde el frontend. Al final se retoman Cloudflare Pages y T06 para validar la PWA desde un mismo origen HTTPS externo. T07 de publicación requiere autorización explícita.
 
 **Post-MVP.** [Backend de distribución centralizada](architecture/adr/0004-distribucion-de-datos-post-mvp.md) para históricos de Jolpica Ergast y GP en vivo de OpenF1. Requiere su propia SPEC.
 
 SPEC-009 va primero en el orden de trabajo por la prioridad acordada. SPEC-008 conserva su identificador.
 
-Queda pendiente especificar la incorporación de los logos monocromos locales en tablas y su correspondencia con la escudería de cada fila. Los distintivos provisionales actuales no completan RF-09 en esta revisión.
+SPEC-011 usa 11 PNG de equipo y uno genérico para el MVP local. La verificación de procedencia y permisos de distribución queda para antes de publicar. [Inventario T01](specs/SPEC-011-team-logos/asset-inventory.md)
 
 SPEC-002 y SPEC-003 podrían planificarse de manera independiente tras SPEC-001, pero compartirán contratos y puntos de integración acordados previamente. No deben editar archivos compartidos simultáneamente.
 

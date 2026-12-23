@@ -115,10 +115,3 @@
   font-size: .75rem;
   overflow-wrap: normal;
 }
-
-.championship-standings .team-badge {
-  grid-template-columns: auto minmax(0, max-content) auto;
-  justify-content: start;
-  min-height: auto;
-  padding: 0;
-}

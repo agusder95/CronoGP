@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import type { ChampionshipKind } from '../../../shared/domain/f1'
 import type { Locale, MessageKey } from '../../../shared/i18n/catalog'
-import { TeamBadge } from '../../../shared/ui/TeamBadge'
+import { TeamLogoBadge } from '../../../shared/ui/TeamLogoBadge'
 import type { ChampionshipSource } from '../application/loadChampionship'
 import { useChampionship } from './useChampionship'
 import './championship.css'
@@ -43,6 +43,7 @@ export function ChampionshipPage({
   const rows = useMemo(() => data ? [...data.rows].sort((a, b) => a.position - b.position) : [], [data])
   const numbers = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 20 }), [locale])
   const constructors = kind === 'constructors'
+  const missingTeam = t('teamUnconfirmed')
   const category = t(constructors ? 'championshipConstructors' : 'championshipDrivers')
   const context = `${category} · ${t('calendarSeason')} ${season}`
   const cutoff = data ? cutoffLabel(data.throughRound, t, numbers) : null
@@ -94,7 +95,7 @@ export function ChampionshipPage({
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ competitor, position, positionText, championshipPoints }) => {
+              {rows.map(({ competitor, constructors: driverTeams, position, positionText, championshipPoints }) => {
                 const status = positionText && statusLabels.get(positionText)
                 return (
                   <tr key={competitor.id}>
@@ -104,9 +105,23 @@ export function ChampionshipPage({
                     </td>
                     <th scope="row">
                       {constructors ? (
-                        <TeamBadge teamId={competitor.id}
-                          fallbackName={competitor.name} displayName={competitor.name} />
-                      ) : competitor.name}
+                        <TeamLogoBadge team={competitor} season={season} missing={missingTeam} />
+                      ) : (
+                        <>
+                          {competitor.name}
+                          {driverTeams?.length ? (
+                            <ul className="table-driver-teams" role="list">
+                              {driverTeams.map((team) => (
+                                <li key={team.id}><TeamLogoBadge team={team} season={season} missing={missingTeam} /></li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <span className="table-driver-teams">
+                              <TeamLogoBadge team={null} season={season} missing={missingTeam} />
+                            </span>
+                          )}
+                        </>
+                      )}
                     </th>
                     <td className="championship-points">{numbers.format(championshipPoints)}</td>
                   </tr>

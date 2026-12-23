@@ -24,6 +24,7 @@ function decodeResult(raw: unknown, kind: SessionResults['kind']): DecodedRow<Re
   if (!driver || position === null) return null
 
   const team = constructorEntity(row.Constructor)
+  const teamName = team?.name ?? text(record(row.Constructor)?.name)
   const positionText = text(row.positionText)
   const status = text(row.status)
   const laps = integer(row.laps)
@@ -63,7 +64,8 @@ function decodeResult(raw: unknown, kind: SessionResults['kind']): DecodedRow<Re
     id: driver.id,
     incomplete: invalidFields.some(([input, value]) => input != null && value === null) || invalidSplits,
     value: {
-      driver, constructor: team, position, positionText, status, laps,
+      driver, constructor: teamName ? { id: team?.id ?? null, name: teamName } : null,
+      position, positionText, status, laps,
       elapsedMs, gapMs, fastestLapMs, qualifyingMs, eventPoints,
       ...(kind === 'sprint' && { gridPosition: sprintGrid || null }),
     },

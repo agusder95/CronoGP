@@ -1,4 +1,4 @@
-import type { Championship, ChampionshipKind, DataResult, StandingRow } from '../../domain/f1'
+import type { Championship, ChampionshipKind, DataResult, NamedEntity, StandingRow } from '../../domain/f1'
 import { constructorEntity, driverEntity, integer, points, record, text, validSeason } from './decode'
 import { collectRows, mapAvailable, type DecodedRow, type ReadOptions } from './pagination'
 
@@ -6,6 +6,16 @@ const operations = {
   drivers: { path: 'driverstandings', field: 'DriverStandings' },
   constructors: { path: 'constructorstandings', field: 'ConstructorStandings' },
 } as const
+
+function decodeConstructors(raw: unknown): NamedEntity[] {
+  if (!Array.isArray(raw)) return []
+  const teams = new Map<string, NamedEntity>()
+  for (const item of raw) {
+    const team = constructorEntity(item)
+    if (team && !teams.has(team.id)) teams.set(team.id, team)
+  }
+  return [...teams.values()]
+}
 
 function decodeStanding(raw: unknown, kind: ChampionshipKind): DecodedRow<StandingRow> | null {
   const row = record(raw)
@@ -18,7 +28,10 @@ function decodeStanding(raw: unknown, kind: ChampionshipKind): DecodedRow<Standi
   return {
     id: competitor.id,
     incomplete: row.positionText != null && positionText === null,
-    value: { competitor, position, positionText, championshipPoints },
+    value: {
+      competitor, position, positionText, championshipPoints,
+      ...(kind === 'drivers' && { constructors: decodeConstructors(row.Constructors) }),
+    },
   }
 }
 

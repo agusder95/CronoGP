@@ -67,6 +67,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.gp-result-team {
+  min-width: 8rem;
+}
+
 .gp-results-table .gp-qualifying-cut td {
   padding-block: .2rem;
   border-top: 2px solid light-dark(#aa152c, #ff6b75);

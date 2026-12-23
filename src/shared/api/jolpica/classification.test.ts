@@ -137,6 +137,33 @@ test('keeps a missing constructor standings cutoff and rejects a cutoff change m
   expect(request.mock.calls[0][0]).toBe('2023/constructorstandings.json?limit=100&offset=0')
 })
 
+test('keeps published driver teams in order without duplicate or malformed entries', async () => {
+  const request = vi.fn<JsonRequest>().mockResolvedValue(standingsPage('DriverStandings', [
+    { position: '1', points: '10', Driver: driver('a'), Constructors: [
+      team('rb'), { name: 'missing ID' }, team('red_bull'), { ...team('rb'), name: 'Duplicate' },
+    ] },
+    { position: '2', points: '6', Driver: driver('b'), Constructors: null },
+  ]))
+  await expect(getChampionship(2023, 'drivers', { request })).resolves.toMatchObject({
+    kind: 'available', data: { rows: [
+      { position: 1, championshipPoints: 10, constructors: [{ id: 'rb', name: 'rb' }, { id: 'red_bull' }] },
+      { position: 2, championshipPoints: 6, constructors: [] },
+    ] },
+  })
+  expect(request).toHaveBeenCalledTimes(1)
+})
+
+test('keeps a published constructor name when a result lacks the ID', async () => {
+  const request = vi.fn<JsonRequest>().mockResolvedValue(racePage('Results', [
+    { position: '1', Driver: driver('a'), points: '25', Constructor: { name: 'Reported team' } },
+  ]))
+  await expect(getSessionResults(2023, 4, 'race', { request })).resolves.toMatchObject({
+    kind: 'partial', reason: 'invalid-data', data: { rows: [
+      { position: 1, eventPoints: 25, constructor: { id: null, name: 'Reported team' } },
+    ] },
+  })
+})
+
 test('preserves the quota deadline on a partial result and discards a cancelled result', async () => {
   const page = racePage('Results', [{ position: '1', Driver: driver('a') }], 2)
   const request = vi.fn<JsonRequest>().mockResolvedValueOnce(page)

@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, type ReactNode } from 'react'
 import type { GrandPrix, ResultRow } from '../../../shared/domain/f1'
 import type { Locale, MessageKey } from '../../../shared/i18n/catalog'
+import { TeamLogoBadge } from '../../../shared/ui/TeamLogoBadge'
 import type { RaceResultsOutcome, RaceResultsSource, ResultsSession } from '../application/loadRaceResults'
 import { formatResultDuration, orderedResultRows, qualifyingCuts, resultStatus, sprintGridRows } from './resultPresentation'
 import { sessionLabels } from './sessionSchedule'
@@ -21,6 +22,7 @@ const resultNotices = {
 interface ResultTablesProps {
   rows: ResultRow[]
   session: ResultsSession
+  season: number
   locale: Locale
   t: Translate
 }
@@ -56,7 +58,7 @@ function DurationCell({ value, decimal, missing, gap }: {
   return <td className="gp-result-number">{value === null ? missing : formatResultDuration(value, decimal, gap)}</td>
 }
 
-function TimingTable({ rows, session, locale, t, cuts }: ResultTablesProps & {
+function TimingTable({ rows, session, season, locale, t, cuts }: ResultTablesProps & {
   cuts?: ReturnType<typeof qualifyingCuts>
 }) {
   const qualifying = session === 'qualifying'
@@ -78,7 +80,9 @@ function TimingTable({ rows, session, locale, t, cuts }: ResultTablesProps & {
           <tr>
             <td className="gp-result-number">{row.positionText ?? row.position}</td>
             <th scope="row">{row.driver.name}</th>
-            <td>{row.constructor?.name ?? missing}</td>
+            <td className="gp-result-team">
+              <TeamLogoBadge team={row.constructor} season={season} missing={t('teamUnconfirmed')} />
+            </td>
             {qualifying ? (
               <>
                 <DurationCell value={row.qualifyingMs?.[0] ?? null} decimal={decimal} missing={missing} />
@@ -106,17 +110,22 @@ function TimingTable({ rows, session, locale, t, cuts }: ResultTablesProps & {
   )
 }
 
-function PointsTable({ rows, session, locale, t }: ResultTablesProps) {
+function PointsTable({ rows, session, season, locale, t }: ResultTablesProps) {
   const points = new Intl.NumberFormat(locale, { maximumFractionDigits: 20 })
   return (
     <ResultsTable id={`gp-points-${session}`} title={`${t('detailPoints')} · ${t(resultLabels[session])}`} columns={[
       { label: t('resultsPosition'), number: true }, { label: t('resultsDriver') },
       { label: t('detailPoints'), number: true },
     ]}>
-      {rows.map(({ driver, position, positionText, eventPoints }) => (
+      {rows.map(({ driver, constructor: team, position, positionText, eventPoints }) => (
         <tr key={driver.id}>
           <td className="gp-result-number">{positionText ?? position}</td>
-          <th scope="row">{driver.name}</th>
+          <th scope="row">
+            {driver.name}
+            <span className="table-driver-teams">
+              <TeamLogoBadge team={team} season={season} missing={t('teamUnconfirmed')} />
+            </span>
+          </th>
           <td className="gp-result-number">{eventPoints === null ? t('resultsMissing') : points.format(eventPoints)}</td>
         </tr>
       ))}
@@ -124,7 +133,7 @@ function PointsTable({ rows, session, locale, t }: ResultTablesProps) {
   )
 }
 
-function SprintGrid({ rows, t }: { rows: ResultRow[]; t: Translate }) {
+function SprintGrid({ rows, season, t }: Pick<ResultTablesProps, 'rows' | 'season' | 't'>) {
   if (!rows.some((row) => row.gridPosition != null)) {
     return <p className="gp-note" role="status">{t('resultsGridMissing')}</p>
   }
@@ -136,7 +145,9 @@ function SprintGrid({ rows, t }: { rows: ResultRow[]; t: Translate }) {
         <tr key={row.driver.id}>
           <td className="gp-result-number">{row.gridPosition ?? t('resultsMissing')}</td>
           <th scope="row">{row.driver.name}</th>
-          <td>{row.constructor?.name ?? t('resultsMissing')}</td>
+          <td className="gp-result-team">
+            <TeamLogoBadge team={row.constructor} season={season} missing={t('teamUnconfirmed')} />
+          </td>
         </tr>
       ))}
     </ResultsTable>
@@ -174,8 +185,8 @@ function SessionBlock({ session, result, pending, quotaWaiting, retry, points, s
         </div>
       )}
       {rows.length > 0 && (points
-        ? <PointsTable rows={rows} session={session} locale={locale} t={t} />
-        : <TimingTable rows={rows} session={session} locale={locale} t={t} cuts={cuts} />)}
+        ? <PointsTable rows={rows} session={session} season={season} locale={locale} t={t} />
+        : <TimingTable rows={rows} session={session} season={season} locale={locale} t={t} cuts={cuts} />)}
       {qualifying && data && !cuts?.q1 && <p className="gp-cut-note">{t('resultsUnconfirmedQ1')}</p>}
       {qualifying && data && !cuts?.q2 && <p className="gp-cut-note">{t('resultsUnconfirmedQ2')}</p>}
       {canRetry && <button type="button" className="gp-results-action" disabled={pending || quotaWaiting}
@@ -250,7 +261,7 @@ export function RaceResults({ race, locale, t, source, section, mobile }: {
             {hasSprint && (
               <div className="gp-result-block">
                 <h3>{t('resultsSprintGrid')}</h3>
-                {gridRows.length > 0 ? <SprintGrid rows={gridRows} t={t} />
+                {gridRows.length > 0 ? <SprintGrid rows={gridRows} season={race.season} t={t} />
                   : <p className="gp-note">{t(sessions.sprint?.pending ? 'resultsLoading' : 'resultsGridMissing')}</p>}
               </div>
             )}

@@ -6,7 +6,7 @@ La sesión principal actúa como orquestador. Mantén el control de alcance, apr
 
 ## Selección de agentes
 
-Los roles están configurados en .codex/agents. No actives todos por defecto.
+Los roles están configurados en .codex/agents.
 
 | Rol | Cuándo usar |
 |---|---|
@@ -19,15 +19,15 @@ Los roles están configurados en .codex/agents. No actives todos por defecto.
 | reviewer | Diff de riesgo alto, contratos transversales, seguridad o revisión independiente justificada. |
 | documentation | Documentación extensa o cambios documentales independientes; las notas pequeñas las actualiza el orquestador. |
 
-Únicamente la sesión principal delega. Los subagentes no crean otros agentes. Para cambios triviales, la sesión principal hace el trabajo directamente si es adecuado. Para tareas simples y cerradas usa Luna si se justifica delegar; una feature típica usa Sol Medium para implementación. Si Luna no resuelve una tarea tras un intento de corrección, escalar a Sol Medium. Si existe riesgo de arquitectura/seguridad o fallo complejo, elevar Sol a High en una sesión apropiada; Astra sólo si está disponible y su uso está justificado, con autorización del usuario si cambia materialmente el presupuesto previsto. No reintentes más de dos ciclos de corrección sin detenerte y comunicar bloqueo.
+Por defecto, la sesión principal hace el trabajo con cero subagentes. Sólo la sesión principal puede delegar en un único especialista cuando haya una necesidad concreta que lo justifique. Usa el modelo y esfuerzo del rol elegido. No reintentes más de dos ciclos de corrección sin detenerte y comunicar bloqueo.
 
 ## Protocolo de orquestación
 
 1. Clasificar tarea (baja/media/alta/crítica), leer SPEC y estado.
 2. Si Draft: revisar/preparar cambios de documentación, pedir aprobación; no implementar.
-3. Para Approved: coordinar plan, elegir tareas y asignar cada archivo editable a un único agente; si se comparten archivos, serializar o usar worktrees separados administrados por el orquestador. No delegar tareas que dependen de resultados aún desconocidos.
+3. Para Approved: coordinar el plan y elegir las tareas. Si se justifica delegar, asignar al especialista los archivos de su tarea y mantener un único responsable por archivo editable. Resolver primero las dependencias de la tarea.
 4. En cada asignación incluir únicamente: SPEC/T ID, objetivo, criterios CA, contratos relevantes, paths permitidos/prohibidos, comandos de verificación y formato de retorno. Evitar enviar todo el repositorio o historial; pedir lecturas dirigidas y citar archivos.
-5. Limitar concurrencia a tres subagentes activos; favorecer uno o dos cuando suficiente. Sólo paralelizar tareas realmente independientes. El límite de concurrencia no es un límite total de tokens.
+5. Trabajar con cero subagentes por defecto. Si hace falta delegar, justificar el aporte del especialista y mantener como máximo un subagente activo.
 6. Ejecutar pruebas deterministas con scripts locales antes de iniciar revisión. Revisar diff y evidencias; corregir hallazgos concretos por prioridad. No repetir exploración ni pruebas idénticas sin motivo.
 7. Integrar cambios sin sobrescribir trabajo ajeno. Si falta contexto, permiso o fuente de datos fiable, detener el trabajo afectado y escalar al usuario.
 8. Actualizar tasks y estados con evidencia real. Resumen final: cambios, resultados, pendientes, decisiones y siguiente tarea.

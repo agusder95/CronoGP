@@ -17,9 +17,10 @@ Nombre de trabajo: CronoGP; Sector 3 fue el nombre interno discutido posteriorme
 - Tema base de identidad F1 y temas de Ferrari, Mercedes, McLaren, Red Bull, Aston Martin y Alpine, con variantes claras/oscuras.
 - Tablas con el logo monocromo de cada escudería como asset local, acompañado de su color principal y una identificación textual accesible.
 - Barra inferior móvil y encabezado compacto de escritorio: ocultar al desplazar hacia abajo y mostrar al desplazar hacia arriba.
-- React, TypeScript, Vite, Tailwind CSS y variables CSS, pnpm, Cloudflare Pages, licencia MIT.
+- React, TypeScript, Vite, Tailwind CSS, variables CSS y pnpm. Licencia MIT.
+- El MVP se ejecuta y se prueba en `localhost`. Cloudflare Pages se reserva para la etapa final. T06 de SPEC-008 se retoma en esa etapa para validar la PWA desde un mismo origen HTTPS externo.
 - Sin backend propio ni base de datos remota durante el MVP.
-- Única fuente deportiva del MVP [Jolpica Ergast](https://api.jolpi.ca/ergast/), consultada directamente desde la PWA sin credenciales. Ver [ADR 0001](architecture/adr/0001-proveedores-de-datos.md).
+- Única fuente deportiva del MVP [Jolpica Ergast](https://api.jolpi.ca/ergast/), consultada directamente desde el frontend en `localhost`, sin proxy ni credenciales. Ver [ADR 0001](architecture/adr/0001-proveedores-de-datos.md).
 - No se asume autorización sobre logotipos oficiales, nombres comerciales ni imágenes; revisar licencias de datos y assets antes de distribución. Usar identificadores y marcadores originales provisionales si corresponde.
 
 ## 3. Alcance funcional propuesto del MVP
@@ -33,7 +34,7 @@ Nombre de trabajo: CronoGP; Sector 3 fue el nombre interno discutido posteriorme
 | RF-05 | Consultar puntos y campeonato | Clasificación de pilotos/constructores con temporada y contexto temporal claros; no confundir puntos de carrera y acumulados. |
 | RF-06 | Configurar preferencias | Idioma, zona horaria y tema pueden modificarse; preferencias persisten localmente y son utilizables tras recargar. |
 | RF-07 | Navegar en móvil y escritorio | Carreras, Campeonato y Ajustes accesibles desde la navegación; detalle GP mediante enlace. Se conserva acceso por teclado y navegación al ocultarse visualmente. |
-| RF-08 | Instalar y actualizar una PWA versionada | Manifest e iconos propios. Cada publicación tiene una versión identificable desde Ajustes. Verificar instalación en HTTPS y actualización de una versión instalada a la siguiente, con la política de caché documentada y conservación de preferencias. |
+| RF-08 | Instalar y actualizar una PWA versionada | Manifest e iconos propios. Cada build tiene una versión identificable desde Ajustes. Verificar instalación y actualización en el mismo origen de `localhost`, con política de caché documentada y conservación de preferencias. Repetir esas comprobaciones en HTTPS externo en T06, al final. |
 | RF-09 | Identificar escuderías | Las tablas muestran el logo monocromo de la escudería correspondiente a la fila, servido desde un asset local, junto con su color propio y una etiqueta accesible. El tema elegido conserva la identidad visual de cada escudería. |
 
 Estados de GP propuestos: programado, en curso, finalizado, aplazado, cancelado y desconocido cuando las fuentes no permiten determinarlo. No equivale a un servicio live. Una hora programada por sí sola no prueba que un GP haya comenzado/terminado. Definir mapeo exacto una vez comprobados los contratos de datos.

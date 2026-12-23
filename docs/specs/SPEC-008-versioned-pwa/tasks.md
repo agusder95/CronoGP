@@ -1,6 +1,6 @@
 # Tareas — SPEC-008
 
-**Estado** Implemented · 2026-12-22. T06 y T07 requieren autorización previa al despliegue correspondiente.
+**Estado** Implemented en localhost. T01–T05 completas. T06 y Cloudflare Pages quedan para la etapa final. T07 requiere autorización de publicación.
 
 | ID | Objetivo | Responsable propuesto | Depende de | CA | Archivos / evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -9,8 +9,8 @@
 | T03 | Configurar precache de una versión, registro único, actualización a pedido, avisos y fallback offline. Mantener las consultas de Jolpica por red. | Orquestador | T02 | 03, 04, 05 | Vite, `src/app/`, catálogo y archivos de prueba directamente relacionados | Done |
 | T04 | Preparar cabeceras y procedimiento para Cloudflare Pages. Validar el contenido de `dist/` y documentar la reversión. | Orquestador | T03 | 05, 06, 07 | `public/_headers`, configuración estática, [guía de publicación](../../release-pwa.md) y [ADR](../../architecture/adr/0005-pwa-versionada.md) | Done |
 | T05 | Ejecutar los cuatro controles. Verificar dos versiones servidas en el mismo origen local, modo offline, preservación de preferencias, dos ventanas y una actualización fallida. | Orquestador | T04 | 01–07 | Pruebas y evidencia local | Done |
-| T06 | Verificar instalación y A → B en el mismo origen HTTPS autorizado, rutas profundas, cabeceras, CORS y límites de cobertura. | Orquestador | T05 y autorización del entorno HTTPS externo | 01–07 | Evidencia del origen de prueba y reporte | Pending |
-| T07 | Revisar artefacto, alcance, datos, licencias y reversión. Promover solo el artefacto autorizado y comprobar la versión desplegada. | Orquestador | T06 y autorización explícita de publicación | 06, 07 | Evidencia y estado en SPEC/roadmap | Pending |
+| T06 | Verificar instalación, actualización A → B, rutas profundas, cabeceras y acceso directo a Jolpica Ergast desde el mismo origen HTTPS externo en Cloudflare Pages. | Orquestador | T05, etapa final y reanudación indicada por el usuario | 01–07 | Evidencia del origen de prueba y reporte | Deferred |
+| T07 | Revisar artefacto, alcance, datos, licencias y reversión. Promover solo el artefacto autorizado y comprobar la versión desplegada. | Orquestador | T06 y autorización explícita de publicación | 06, 07 | Evidencia y estado en SPEC/roadmap | Deferred |
 
 ## Evidencias
 
